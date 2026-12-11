@@ -1,0 +1,211 @@
+---
+const highlights = [
+	{
+		number: '01',
+		type: 'Rotunda',
+		name: 'Carcar Rotunda',
+		description: 'A defining city landmark and gateway to Carcar’s heritage streets.',
+	},
+	{
+		number: '02',
+		type: 'Architecture',
+		name: 'St. Catherine of Alexandria Church',
+		description: 'Historic stone architecture at the heart of the city.',
+	},
+	{
+		number: '03',
+		type: 'Festival',
+		name: 'Kabkaban Festival',
+		description: 'A colorful celebration of Carcar’s traditions, culture, and local pride.',
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Carcar City, Cebu | Heritage Shoe Craft &amp; Rotunda Architecture Guide</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="brand" href="/" aria-label="Carcar City home">
+				<span class="brand-mark">C</span>
+				<span>CARCAR <small>CEBU, PHILIPPINES</small></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<a href="#overview">The city</a>
+				<a href="#highlights">Highlights</a>
+				<a class="nav-cta" href="#explore">Explore <span>↗</span></a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="hero" aria-labelledby="hero-title">
+				<div class="hero-copy">
+					<p class="eyebrow"><span></span> A SOUTHERN CEBU DISCOVERY</p>
+					<h1 id="hero-title">Carcar<span>.</span></h1>
+					<p class="tagline">Heritage Shoe Craft &amp; Rotunda Architecture Guide</p>
+					<a class="button" href="#highlights">Discover the city <b>↓</b></a>
+				</div>
+				<div class="hero-art" aria-hidden="true">
+					<div class="sun"></div>
+					<div class="orbit orbit-one"></div>
+					<div class="orbit orbit-two"></div>
+				</div>
+			</section>
+
+			<section class="overview content-width" id="overview" aria-labelledby="overview-title">
+				<p class="section-kicker"><b>01</b> GET TO KNOW CARCAR</p>
+				<div class="overview-grid">
+					<h2 id="overview-title">A little city with <em>a lot to share.</em></h2>
+					<div>
+						<p>
+							Set along Cebu’s southern coast, Carcar invites you to slow down and look closer.
+							Heritage landmarks, generations of local craft, and unmistakable Cebuano flavors
+							make every visit feel personal.
+						</p>
+						<a class="text-link" href="/about/">Get to know the city <span>↗</span></a>
+					</div>
+				</div>
+			</section>
+
+			<section class="highlights" id="highlights" aria-labelledby="highlights-title">
+				<div class="content-width">
+					<p class="section-kicker"><b>02</b> A FIRST LOOK</p>
+					<div class="section-heading">
+						<div>
+							<h2 id="highlights-title">Worth the <em>stop.</em></h2>
+							<p>Three ways to get a feel for Carcar.</p>
+						</div>
+						<a class="text-link" href="/landmarks/">See all highlights <span>↗</span></a>
+					</div>
+
+					<div class="highlight-grid">
+						{highlights.map((highlight) => (
+							<article class="highlight-card">
+								<div class="card-topline">
+									<span>{highlight.type}</span>
+									<span>{highlight.number}</span>
+								</div>
+								<div class="card-art" aria-hidden="true">
+									<span>{highlight.number}</span>
+								</div>
+								<h3>{highlight.name}</h3>
+								<p>{highlight.description}</p>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="explore" id="explore" aria-labelledby="explore-title">
+				<div class="content-width explore-inner">
+					<div>
+						<p class="eyebrow"><span></span> YOUR CARCAR STORY STARTS HERE</p>
+						<h2 id="explore-title">Follow what <em>moves you.</em></h2>
+					</div>
+					<div class="explore-links">
+						<a href="/landmarks/">Landmarks <span>↗</span></a>
+						<a href="/festivals/">Festivals <span>↗</span></a>
+						<a href="/food/">Local flavors <span>↗</span></a>
+					</div>
+				</div>
+			</section>
+		</main>
+	</body>
+</html>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(html) { scroll-behavior: smooth; }
+	:global(body) {
+		margin: 0;
+		background: #f7f4ec;
+		color: #1f4b43;
+		font-family: Arial, Helvetica, sans-serif;
+	}
+	:global(a) { color: inherit; text-decoration: none; }
+
+	.site-header {
+		align-items: center;
+		background: #f7f4ec;
+		display: flex;
+		justify-content: space-between;
+		padding: 18px 7%;
+	}
+	.brand { align-items: center; display: flex; font-size: 13px; font-weight: 800; gap: 10px; letter-spacing: .1em; }
+	.brand-mark { align-items: center; border: 1px solid #9a5a3c; border-radius: 50%; color: #9a5a3c; display: flex; font-family: Georgia, serif; font-size: 18px; height: 36px; justify-content: center; width: 36px; }
+	.brand small { color: #79827b; display: block; font-size: 8px; margin-top: 4px; }
+	.site-header nav { align-items: center; display: flex; font-size: 12px; gap: 34px; }
+	.nav-cta { border: 1px solid #c8c9bc; padding: 11px 15px; }
+	.nav-cta span { color: #c79a3b; }
+
+	.hero {
+		background: linear-gradient(112deg, #1f4b43 0%, #285d52 62%, #315b4f 100%);
+		color: #f7f4ec;
+		min-height: 570px;
+		overflow: hidden;
+		padding: 100px 11.5% 48px;
+		position: relative;
+	}
+	.hero-copy { max-width: 610px; position: relative; z-index: 2; }
+	.eyebrow, .section-kicker { font-size: 9px; font-weight: 700; letter-spacing: .17em; }
+	.eyebrow { align-items: center; color: #d7c6a9; display: flex; gap: 10px; }
+	.eyebrow span { background: #c79a3b; border-radius: 50%; height: 6px; width: 6px; }
+	.hero h1 { font-family: Georgia, serif; font-size: clamp(76px, 11vw, 150px); font-weight: 400; letter-spacing: -.07em; line-height: .9; margin: 25px 0 22px -8px; }
+	.hero h1 span { color: #c79a3b; }
+	.tagline { font-family: Georgia, serif; font-size: clamp(18px, 2.2vw, 24px); }
+	.button { align-items: center; background: #c79a3b; color: #1f4b43; display: inline-flex; font-size: 11px; font-weight: 700; gap: 30px; margin-top: 15px; padding: 15px 19px; }
+
+	.hero-art { height: 390px; position: absolute; right: 9%; top: 72px; width: 390px; }
+	.sun { background: #c79a3b; border-radius: 50%; height: 154px; left: 117px; position: absolute; top: 68px; width: 154px; }
+	.orbit { border: 1px solid rgba(233, 225, 203, .35); border-radius: 50%; left: 50%; position: absolute; top: 48%; transform: translate(-50%, -50%) rotate(-28deg); }
+	.orbit-one { height: 250px; width: 370px; }
+	.orbit-two { height: 315px; transform: translate(-50%, -50%) rotate(54deg); width: 215px; }
+
+	.content-width { margin: 0 auto; max-width: 1120px; width: 82%; }
+	.overview { padding: 86px 0 94px; }
+	.section-kicker { color: #8b7967; }
+	.section-kicker b { color: #9a5a3c; margin-right: 12px; }
+	.overview-grid { display: grid; gap: 12%; grid-template-columns: 1fr .8fr; margin-top: 36px; }
+	h2 { font-family: Georgia, serif; font-size: clamp(38px, 5vw, 58px); font-weight: 400; letter-spacing: -.045em; line-height: 1.05; margin: 0; }
+	h2 em { color: #9a5a3c; font-weight: 400; }
+	.overview-grid div p { color: #69756e; font-size: 13px; line-height: 1.85; }
+	.text-link { border-bottom: 1px solid #c9c7bc; display: inline-flex; font-size: 11px; font-weight: 700; gap: 22px; padding-bottom: 8px; }
+	.text-link span { color: #9a5a3c; }
+
+	.highlights { background: #eeece4; padding: 78px 0 95px; }
+	.section-heading { align-items: end; display: flex; justify-content: space-between; margin: 30px 0 36px; }
+	.section-heading p { color: #758078; font-size: 12px; }
+	.highlight-grid { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+	.highlight-card { background: #fdfbf5; padding: 18px; }
+	.card-topline { color: #7d887f; display: flex; font-size: 8px; justify-content: space-between; letter-spacing: .12em; text-transform: uppercase; }
+	.card-topline span:last-child { color: #9a5a3c; }
+	.card-art { align-items: center; background: #e8e5da; display: flex; height: 154px; justify-content: center; margin: 18px 0 20px; }
+	.card-art span { color: #345548; font-family: Georgia, serif; font-size: 30px; }
+	.highlight-card h3 { font-family: Georgia, serif; font-size: 20px; font-weight: 400; margin: 0 0 10px; }
+	.highlight-card p { color: #69756e; font-size: 11px; line-height: 1.75; margin: 0; }
+
+	.explore { background: #1f4b43; color: #f7f4ec; padding: 65px 0; }
+	.explore-inner { align-items: center; display: flex; justify-content: space-between; }
+	.explore h2 em { color: #d18261; }
+	.explore-links { display: flex; flex-direction: column; min-width: 210px; }
+	.explore-links a { border-bottom: 1px solid rgba(245,243,237,.2); display: flex; font-size: 11px; justify-content: space-between; padding: 11px 0; }
+	.explore-links a:first-child { border-top: 1px solid rgba(245,243,237,.2); }
+	.explore-links span { color: #d18261; }
+
+	@media (max-width: 760px) {
+		.site-header nav a:not(.nav-cta) { display: none; }
+		.hero { min-height: 610px; padding: 92px 8% 64px; }
+		.hero-art { opacity: .35; right: -80px; transform: scale(.75); }
+		.content-width { width: 84%; }
+		.overview { padding: 68px 0 72px; }
+		.overview-grid { gap: 24px; grid-template-columns: 1fr; }
+		.highlight-grid { grid-template-columns: 1fr; }
+		.section-heading { align-items: start; flex-direction: column; gap: 18px; }
+		.explore-inner { align-items: start; flex-direction: column; gap: 30px; }
+		.explore-links { width: 100%; }
+	}
+</style>

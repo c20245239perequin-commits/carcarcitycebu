@@ -1,0 +1,154 @@
+---
+interface Props {
+	number?: string;
+	name: string;
+	description: string;
+	href?: string;
+	image?: string;
+	alt?: string;
+	history?: string;
+}
+
+const {
+	number = '01',
+	name,
+	description,
+	href = '/landmarks/',
+	image,
+	alt = name,
+	history,
+} = Astro.props;
+---
+
+<a class="landmark-card" href={href} aria-label={`Explore ${name}`}>
+	<div class="card-topline">
+		<span>Landmark</span>
+		<span>{number}</span>
+	</div>
+	<div class="card-art">
+		{image ? (
+			<img src={image} alt={alt} loading="lazy" />
+		) : (
+			<>
+				<span class="card-ring"></span>
+				<span class="card-monogram">{number}</span>
+			</>
+		)}
+		<span class="card-arrow">↗</span>
+	</div>
+	<div class="card-copy">
+		<h3>{name}</h3>
+		<p>{description}</p>
+		{history && <p class="history"><strong>History</strong>{history}</p>}
+	</div>
+</a>
+
+<style>
+	.landmark-card {
+		background: #fdfbf5;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding: 18px;
+		transition: transform 180ms ease, box-shadow 180ms ease;
+	}
+
+	.landmark-card:hover {
+		box-shadow: 0 14px 32px rgba(31, 75, 67, 0.09);
+		transform: translateY(-4px);
+	}
+
+	.card-topline {
+		color: #758078;
+		display: flex;
+		font-size: 8px;
+		justify-content: space-between;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.card-topline span:last-child {
+		color: #9a5a3c;
+	}
+
+	.card-art {
+		align-items: center;
+		background:
+			linear-gradient(155deg, rgba(31, 75, 67, 0.08), transparent 65%),
+			#e8e5da;
+		display: flex;
+		height: 154px;
+		justify-content: center;
+		margin: 18px 0 20px;
+		overflow: hidden;
+		position: relative;
+	}
+
+	.card-art img {
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	.card-ring {
+		border: 1px solid rgba(31, 75, 67, 0.18);
+		border-radius: 50%;
+		height: 112px;
+		position: absolute;
+		right: 18%;
+		width: 112px;
+	}
+
+	.card-monogram {
+		color: #1f4b43;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 30px;
+		position: relative;
+		z-index: 1;
+	}
+
+	.card-arrow {
+		align-items: center;
+		background: #fdfbf5;
+		border-radius: 50%;
+		bottom: 12px;
+		color: #9a5a3c;
+		display: flex;
+		font-size: 13px;
+		height: 28px;
+		justify-content: center;
+		position: absolute;
+		right: 12px;
+		width: 28px;
+	}
+
+	h3 {
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 20px;
+		font-weight: 400;
+		line-height: 1.2;
+		margin: 0 0 10px;
+	}
+
+	p {
+		color: #69756e;
+		font-size: 11px;
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	.history {
+		border-top: 1px solid #d9d6c9;
+		margin-top: 12px;
+		padding-top: 10px;
+	}
+
+	.history strong {
+		color: #9a5a3c;
+		display: block;
+		font-size: 8px;
+		letter-spacing: 0.12em;
+		margin-bottom: 4px;
+		text-transform: uppercase;
+	}
+</style>

@@ -1,0 +1,199 @@
+---
+interface Props {
+	number?: string;
+	name: string;
+	description: string;
+	href?: string;
+	month?: string;
+	image?: string;
+	alt?: string;
+	gallery?: Array<{ image: string; alt: string }>;
+	imageSource?: string;
+	imageCredit?: string;
+}
+
+const {
+	number = '01',
+	name,
+	description,
+	href = '/festivals/',
+	month = 'Annual festival',
+	image,
+	alt = name,
+	gallery = [],
+	imageSource,
+	imageCredit,
+} = Astro.props;
+---
+
+<article class="festival-card">
+	<a class="festival-card-main" href={href} aria-label={`Explore ${name}`}>
+		<div class="card-topline">
+			<span>Festival</span>
+			<span>{number}</span>
+		</div>
+		<div class="card-art">
+			{gallery.length > 0 ? (
+				<div class="photo-gallery">
+					{gallery.map((photo) => (
+						<img src={photo.image} alt={photo.alt} loading="lazy" />
+					))}
+				</div>
+			) : image ? (
+				<img src={image} alt={alt} loading="lazy" />
+			) : (
+				<>
+					<span class="ribbon ribbon-one"></span>
+					<span class="ribbon ribbon-two"></span>
+					<span class="festival-mark">★</span>
+				</>
+			)}
+			<span class="card-arrow">↗</span>
+		</div>
+		<div class="card-copy">
+			<p class="month">{month}</p>
+			<h3>{name}</h3>
+			<p>{description}</p>
+		</div>
+	</a>
+	{imageSource && imageCredit && (
+		<a class="image-credit" href={imageSource} target="_blank" rel="noreferrer">
+			Photo: {imageCredit}
+		</a>
+	)}
+</article>
+
+<style>
+	.festival-card {
+		background: #fdfbf5;
+		min-width: 0;
+		padding: 18px;
+		transition: transform 180ms ease, box-shadow 180ms ease;
+	}
+
+	.festival-card:hover {
+		box-shadow: 0 14px 32px rgba(31, 75, 67, 0.09);
+		transform: translateY(-4px);
+	}
+
+	.festival-card-main {
+		display: block;
+	}
+
+	.card-topline {
+		color: #758078;
+		display: flex;
+		font-size: 8px;
+		justify-content: space-between;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.card-topline span:last-child {
+		color: #c79a3b;
+	}
+
+	.card-art {
+		align-items: center;
+		background: #e8e5da;
+		display: flex;
+		height: 154px;
+		justify-content: center;
+		margin: 18px 0 20px;
+		overflow: hidden;
+		position: relative;
+	}
+
+	.card-art img {
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	.photo-gallery {
+		display: grid;
+		gap: 3px;
+		grid-template-columns: repeat(2, 1fr);
+		height: 100%;
+		width: 100%;
+	}
+
+	.image-credit {
+		color: #758078;
+		display: inline-block;
+		font-size: 8px;
+		margin-top: 14px;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.image-credit:hover {
+		color: #9a5a3c;
+	}
+
+	.ribbon {
+		border: 18px solid #c79a3b;
+		border-radius: 50%;
+		height: 120px;
+		position: absolute;
+		width: 120px;
+	}
+
+	.ribbon-one {
+		left: -50px;
+		top: -58px;
+		transform: rotate(24deg);
+	}
+
+	.ribbon-two {
+		border-color: #9a5a3c;
+		bottom: -62px;
+		right: -40px;
+		transform: rotate(-18deg);
+	}
+
+	.festival-mark {
+		color: #1f4b43;
+		font-size: 32px;
+		position: relative;
+		z-index: 1;
+	}
+
+	.card-arrow {
+		align-items: center;
+		background: #fdfbf5;
+		border-radius: 50%;
+		bottom: 12px;
+		color: #9a5a3c;
+		display: flex;
+		font-size: 13px;
+		height: 28px;
+		justify-content: center;
+		position: absolute;
+		right: 12px;
+		width: 28px;
+	}
+
+	.month {
+		color: #9a5a3c !important;
+		font-size: 8px !important;
+		letter-spacing: 0.12em;
+		margin-bottom: 8px !important;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 20px;
+		font-weight: 400;
+		line-height: 1.2;
+		margin: 0 0 10px;
+	}
+
+	p {
+		color: #69756e;
+		font-size: 11px;
+		line-height: 1.75;
+		margin: 0;
+	}
+</style>

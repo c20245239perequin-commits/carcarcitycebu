@@ -1,0 +1,69 @@
+:root {
+	--chalk-white: #f7f4ec;
+	--chalk-light: #fdfbf5;
+	--heritage-teal: #1f4b43;
+	--heritage-teal-light: #285d52;
+	--leather-brown: #9a5a3c;
+	--heritage-mustard: #c79a3b;
+	--muted-green: #69756e;
+	--soft-neutral: #eeece4;
+	--line-neutral: #c8c9bc;
+	--serif: Georgia, 'Times New Roman', serif;
+	--sans: Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background: var(--chalk-white);
+	color: var(--heritage-teal);
+	font-family: var(--sans);
+	margin: 0;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+::selection {
+	background: var(--heritage-mustard);
+	color: var(--heritage-teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

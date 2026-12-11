@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout title="Visit Carcar City | Travel & Heritage Guide">
+	<header class="site-header">
+		<a class="brand" href="/" aria-label="Carcar City home">
+			<span class="brand-mark">C</span>
+			<span>CARCAR <small>CEBU, PHILIPPINES</small></span>
+		</a>
+		<nav aria-label="Main navigation">
+			<a href="/">Home</a>
+			<a href="/landmarks/">Landmarks</a>
+			<a href="/festivals/">Festivals</a>
+			<a class="nav-cta active" href="/visit/">Plan a visit <span>↗</span></a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="page-hero">
+			<p class="eyebrow"><span></span> START YOUR JOURNEY</p>
+			<h1>Visit Carcar, <em>at your pace.</em></h1>
+			<p>Plan a heritage walk, find local flavor, or get guidance for a memorable southern Cebu stop.</p>
+		</section>
+
+		<section class="visit-content">
+			<div class="trip-guide">
+				<p class="section-kicker"><b>03</b> TRAVEL NOTES</p>
+				<h2>Take in the <em>whole story.</em></h2>
+				<div class="guide-list">
+					<div><span>01</span><p><strong>Getting here</strong>Carcar is south of Cebu City and is accessible by bus, private vehicle, or guided tour.</p></div>
+					<div><span>02</span><p><strong>What to see</strong>Begin at the rotunda, continue to the church, and explore heritage homes and local craft shops.</p></div>
+					<div><span>03</span><p><strong>Best time</strong>Visit on a weekday for a quieter walk, or plan ahead for the Kabkaban Festival.</p></div>
+				</div>
+			</div>
+
+			<aside class="contact-panel" aria-labelledby="contact-title">
+				<p class="section-kicker"><b>04</b> ASK A LOCAL GUIDE</p>
+				<h2 id="contact-title">How can we <em>help?</em></h2>
+				<ContactForm submitLabel="Send your inquiry" />
+			</aside>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(html) { scroll-behavior: smooth; }
+	:global(body) { margin: 0; background: #f7f4ec; color: #1f4b43; font-family: Arial, Helvetica, sans-serif; }
+	:global(a) { color: inherit; text-decoration: none; }
+	.site-header { align-items: center; display: flex; justify-content: space-between; padding: 18px 7.2%; }
+	.brand { align-items: center; display: flex; font-size: 13px; font-weight: 800; gap: 10px; letter-spacing: .1em; }
+	.brand-mark { align-items: center; border: 1px solid #9a5a3c; border-radius: 50%; color: #9a5a3c; display: flex; font-family: Georgia, serif; font-size: 18px; height: 36px; justify-content: center; width: 36px; }
+	.brand small { color: #79827b; display: block; font-size: 8px; margin-top: 4px; }
+	.site-header nav { align-items: center; display: flex; font-size: 12px; gap: 28px; }
+	.site-header nav a { color: #69756e; }
+	.nav-cta { border: 1px solid #c8c9bc; padding: 11px 15px; }
+	.nav-cta span { color: #c79a3b; margin-left: 8px; }
+	.page-hero { background: linear-gradient(112deg, #1f4b43, #285d52); color: #f7f4ec; padding: 82px 9%; }
+	.eyebrow { align-items: center; color: #d8cbb1; display: flex; font-size: 9px; font-weight: 700; gap: 10px; letter-spacing: .17em; }
+	.eyebrow span { background: #c79a3b; border-radius: 50%; height: 6px; width: 6px; }
+	h1 { font-family: Georgia, serif; font-size: clamp(48px, 7vw, 82px); font-weight: 400; letter-spacing: -.05em; line-height: 1; margin: 22px 0; max-width: 780px; }
+	h1 em, h2 em { color: #c79a3b; font-weight: 400; }
+	.page-hero > p:last-child { max-width: 620px; color: #dfe4dc; font-family: Georgia, serif; font-size: 18px; line-height: 1.6; }
+	.visit-content { display: grid; gap: 8%; grid-template-columns: 1fr 1fr; margin: 0 auto; max-width: 1120px; padding: 78px 0 90px; width: 82%; }
+	.section-kicker { color: #8b7967; font-size: 9px; letter-spacing: .15em; }
+	.section-kicker b { color: #9a5a3c; margin-right: 12px; }
+	h2 { font-family: Georgia, serif; font-size: clamp(38px, 5vw, 54px); font-weight: 400; letter-spacing: -.045em; margin: 18px 0 34px; }
+	.guide-list { border-top: 1px solid #d3d1c5; }
+	.guide-list div { border-bottom: 1px solid #d3d1c5; display: grid; gap: 18px; grid-template-columns: 36px 1fr; padding: 18px 0; }
+	.guide-list div > span { color: #9a5a3c; font-size: 9px; }
+	.guide-list p { color: #69756e; font-size: 12px; line-height: 1.7; margin: 0; }
+	.guide-list strong { color: #1f4b43; display: block; font-family: Georgia, serif; font-size: 16px; margin-bottom: 4px; }
+	.contact-panel { background: #eeece4; padding: 34px; }
+	.contact-panel h2 { font-size: clamp(34px, 4vw, 46px); }
+	@media (max-width: 760px) {
+		.site-header nav a:not(.nav-cta) { display: none; }
+		.site-header nav { gap: 14px; }
+		.page-hero { padding: 68px 8%; }
+		.visit-content { gap: 40px; grid-template-columns: 1fr; padding: 58px 0 68px; width: 84%; }
+		.contact-panel { padding: 24px 18px; }
+	}
+</style>

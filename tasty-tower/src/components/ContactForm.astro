@@ -1,0 +1,125 @@
+---
+interface Props {
+	action?: string;
+	submitLabel?: string;
+}
+
+const {
+	action = '#',
+	submitLabel = 'Send inquiry',
+} = Astro.props;
+---
+
+<form class="contact-form" action={action} method="post">
+	<div class="field-row">
+		<label>
+			<span>Name</span>
+			<input type="text" name="name" autocomplete="name" placeholder="Your name" required />
+		</label>
+		<label>
+			<span>Email</span>
+			<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+		</label>
+	</div>
+
+	<label>
+		<span>Interest</span>
+		<select name="interest">
+			<option value="landmarks">Landmarks</option>
+			<option value="festivals">Festivals</option>
+			<option value="shoe-craft">Shoe craft</option>
+			<option value="general">General inquiry</option>
+		</select>
+	</label>
+
+	<label>
+		<span>Message</span>
+		<textarea name="message" rows="5" placeholder="How can we help?" required></textarea>
+	</label>
+
+	<button type="submit">
+		{submitLabel}
+		<span aria-hidden="true">↗</span>
+	</button>
+</form>
+
+<style>
+	.contact-form {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+
+	.field-row {
+		display: grid;
+		gap: 18px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	label {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	label > span {
+		color: #1f4b43;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	input,
+	select,
+	textarea {
+		background: #fdfbf5;
+		border: 1px solid #c9c7bc;
+		border-radius: 0;
+		color: #1f4b43;
+		font: inherit;
+		font-size: 13px;
+		padding: 13px 14px;
+		width: 100%;
+	}
+
+	input:focus,
+	select:focus,
+	textarea:focus {
+		border-color: #1f4b43;
+		outline: 2px solid rgba(31, 75, 67, 0.12);
+		outline-offset: 1px;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	button {
+		align-items: center;
+		align-self: flex-start;
+		background: #1f4b43;
+		border: 0;
+		color: #f7f4ec;
+		cursor: pointer;
+		display: inline-flex;
+		font-size: 11px;
+		font-weight: 700;
+		gap: 28px;
+		padding: 14px 18px;
+	}
+
+	button span {
+		color: #c79a3b;
+	}
+
+	button:hover {
+		background: #9a5a3c;
+	}
+
+	@media (max-width: 760px) {
+		.field-row {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
